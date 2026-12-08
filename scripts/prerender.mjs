@@ -3,12 +3,12 @@ import { resolve } from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import sharp from 'sharp';
-import { createServer } from 'vite';
-import { DEFAULT_SITE_URL, normalizeSiteUrl } from '../seo.config.mjs';
+import { createServer, loadEnv } from 'vite';
+import { resolveSiteUrl } from '../seo.config.mjs';
 
 const root = process.cwd();
 const dist = resolve(root, 'dist');
-const defaultUrl = normalizeSiteUrl(process.env.VITE_SITE_URL || DEFAULT_SITE_URL);
+const canonical = resolveSiteUrl({ ...loadEnv('production', root, 'VITE_'), ...process.env });
 
 function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -27,8 +27,8 @@ function buildStructuredData({ site, contact, seo }, canonical, description) {
     '@type': 'Person',
     '@id': personId,
     name: site.name,
-    url: canonical,
-    image: `${canonical}${seo.image}`,
+    url: canonical || undefined,
+    image: canonical ? `${canonical}${seo.image}` : undefined,
     jobTitle: 'Psicóloga e especialista em Neuropsicologia',
     knowsAbout: [
       'Neuropsicologia',
@@ -64,7 +64,7 @@ function buildStructuredData({ site, contact, seo }, canonical, description) {
     serviceType: 'Atendimento psicológico',
     description: 'Atendimento psicológico em modalidade online e presencial, conforme apresentado no site.',
     provider: { '@id': personId },
-    url: `${canonical}#atendimento`,
+    url: canonical ? `${canonical}#atendimento` : undefined,
   };
   const neuropsychology = {
     '@type': 'Service',
@@ -73,7 +73,7 @@ function buildStructuredData({ site, contact, seo }, canonical, description) {
     serviceType: 'Neuropsicologia',
     description: 'Avaliação e intervenção neuropsicológica, conforme apresentado no site.',
     provider: { '@id': personId },
-    url: `${canonical}#atendimento`,
+    url: canonical ? `${canonical}#atendimento` : undefined,
   };
   if (servedPlace) {
     psychologicalCare.areaServed = servedPlace;
@@ -84,7 +84,7 @@ function buildStructuredData({ site, contact, seo }, canonical, description) {
     {
       '@type': 'WebSite',
       '@id': `${canonical}#website`,
-      url: canonical,
+      url: canonical || undefined,
       name: `${site.name} | Psicologia e Neuropsicologia`,
       inLanguage: 'pt-BR',
       publisher: { '@id': personId },
@@ -92,7 +92,7 @@ function buildStructuredData({ site, contact, seo }, canonical, description) {
     {
       '@type': 'WebPage',
       '@id': `${canonical}#webpage`,
-      url: canonical,
+      url: canonical || undefined,
       name: seo.title,
       description,
       inLanguage: 'pt-BR',
@@ -110,8 +110,8 @@ function buildStructuredData({ site, contact, seo }, canonical, description) {
       '@type': 'ProfessionalService',
       '@id': `${canonical}#consultorio`,
       name: site.name,
-      url: canonical,
-      image: `${canonical}${seo.image}`,
+      url: canonical || undefined,
+      image: canonical ? `${canonical}${seo.image}` : undefined,
       address: {
         '@type': 'PostalAddress',
         streetAddress: contact.streetAddress,
@@ -188,8 +188,7 @@ try {
   await vite.close();
 }
 
-const canonical = normalizeSiteUrl(siteData.siteUrl || defaultUrl);
-const basePath = new URL(canonical).pathname;
+const basePath = '/';
 const description = siteData.seo.description;
 const whatsappDigits = siteData.contact.whatsapp.replace(/\D/g, '');
 if (/^55\d{10,11}$/.test(whatsappDigits) && !renderedApp.includes(`https://wa.me/${whatsappDigits}?text=`)) {
@@ -218,21 +217,15 @@ html = setMeta(html, 'name', 'author', siteData.site.name);
 html = setMeta(html, 'property', 'og:title', siteData.seo.title);
 html = setMeta(html, 'property', 'og:site_name', `${siteData.site.name} | Psicologia e Neuropsicologia`);
 html = setMeta(html, 'property', 'og:description', description);
-html = setMeta(html, 'property', 'og:url', canonical);
-html = setMeta(html, 'property', 'og:image', `${canonical}images/og-jaqueline-perollio.webp`);
 html = setMeta(html, 'property', 'og:image:alt', 'Retrato de Jaqueline Andreza Perollio e identificação de seus atendimentos em Psicologia e Neuropsicologia.');
 html = setMeta(html, 'name', 'twitter:title', siteData.seo.title);
 html = setMeta(html, 'name', 'twitter:description', 'Atendimento psicológico online e presencial, avaliação e intervenção neuropsicológica.');
-html = setMeta(html, 'name', 'twitter:image', `${canonical}images/og-jaqueline-perollio.webp`);
 html = setMeta(html, 'name', 'twitter:image:alt', 'Retrato de Jaqueline Andreza Perollio e identificação de seus atendimentos em Psicologia e Neuropsicologia.');
 
-const canonicalPattern = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/;
-if (!canonicalPattern.test(html)) throw new Error('Canonical link was not found in dist/index.html');
-html = html.replace(canonicalPattern, `<link rel="canonical" href="${escapeHtml(canonical)}" />`);
-
-const preloadPattern = /<link\s+rel="preload"\s+as="image"[^>]*\/?>/;
-if (!preloadPattern.test(html)) throw new Error('Hero image preload was not found in dist/index.html');
-html = html.replace(preloadPattern, `<link rel="preload" as="image" href="${canonical}images/optimized/jaqueline-rosto-960.webp" imagesrcset="${canonical}images/optimized/jaqueline-rosto-480.webp 480w, ${canonical}images/optimized/jaqueline-rosto-960.webp 960w, ${canonical}images/optimized/jaqueline-rosto-1440.webp 1122w" imagesizes="(max-width: 1023px) 100vw, 50vw" fetchpriority="high" />`);
+if (canonical) {
+  const socialImage = `${canonical}images/og-jaqueline-perollio.webp`;
+  html = html.replace('</head>', `    <link rel="canonical" href="${escapeHtml(canonical)}" />\n    <meta property="og:url" content="${escapeHtml(canonical)}" />\n    <meta property="og:image" content="${escapeHtml(socialImage)}" />\n    <meta name="twitter:image" content="${escapeHtml(socialImage)}" />\n  </head>`);
+}
 
 const jsonLd = JSON.stringify(buildStructuredData(siteData, canonical, description)).replaceAll('<', '\\u003c');
 const jsonLdPattern = /(<script\s+id="seo-jsonld"\s+type="application\/ld\+json">)[\s\S]*?(<\/script>)/;
@@ -257,10 +250,16 @@ for (const entry of await readdir(resolve(dist, 'images'), { withFileTypes: true
 }
 await writeFile(resolve(dist, 'index.html'), html, 'utf8');
 
-const sitemapUrl = new URL('sitemap.xml', canonical).href;
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${sitemapUrl.replace('sitemap.xml', '')}</loc></url></urlset>\n`;
-await writeFile(resolve(dist, 'sitemap.xml'), sitemap, 'utf8');
-await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`, 'utf8');
+let sitemap = '';
+if (canonical) {
+  const sitemapUrl = new URL('sitemap.xml', canonical).href;
+  sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapeHtml(canonical)}</loc></url></urlset>\n`;
+  await writeFile(resolve(dist, 'sitemap.xml'), sitemap, 'utf8');
+  await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`, 'utf8');
+} else {
+  await unlink(resolve(dist, 'sitemap.xml')).catch(error => { if (error.code !== 'ENOENT') throw error; });
+  await writeFile(resolve(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n', 'utf8');
+}
 
 // Fail the build if a future edit removes core crawl metadata or SSR content.
 const headingCount = (html.match(/<h1\b/g) || []).length;
@@ -275,7 +274,7 @@ for (const level of headingLevels) {
   previousHeading = level;
 }
 JSON.parse(jsonLdMatch?.[1] || '');
-if (!html.includes(`href="${canonical}"`) || !sitemap.includes(`<loc>${canonical}</loc>`)) {
+if (canonical && (!html.includes(`href="${escapeHtml(canonical)}"`) || !sitemap.includes(`<loc>${escapeHtml(canonical)}</loc>`))) {
   throw new Error('Canonical URL and sitemap do not agree');
 }
 if (html.includes('/src/assets/')) throw new Error('A source-only asset path leaked into the built HTML');
@@ -296,8 +295,8 @@ for (const [index, tag] of imageTags.entries()) {
   for (const [, attributeValue] of sources) {
     const candidates = attributeValue.split(',').map(candidate => candidate.trim().split(/\s+/)[0]);
     for (const candidate of candidates) {
-      const assetUrl = new URL(candidate, canonical);
-      if (assetUrl.origin !== new URL(canonical).origin || !assetUrl.pathname.startsWith(basePath)) continue;
+      const assetUrl = new URL(candidate, 'https://asset-check.invalid/');
+      if (assetUrl.origin !== 'https://asset-check.invalid' || !assetUrl.pathname.startsWith(basePath)) continue;
       const relativePath = decodeURIComponent(assetUrl.pathname.slice(basePath.length));
       try {
         await access(resolve(dist, relativePath));
@@ -311,4 +310,4 @@ const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1])
 for (const [, target] of html.matchAll(/\bhref="#([^"]+)"/g)) {
   if (!ids.has(target)) throw new Error(`Internal link target #${target} was not found in the rendered HTML`);
 }
-console.log(`Static HTML generated for ${canonical} (one H1, pt-BR, canonical, sitemap, and JSON-LD validated).`);
+console.log(`Static HTML generated${canonical ? ` for ${canonical}` : ' without a public site URL'} (content, images and JSON-LD validated).`);

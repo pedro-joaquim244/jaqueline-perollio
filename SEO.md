@@ -45,13 +45,11 @@ Quando cidade e estado forem confirmados e estiverem consistentes com o Perfil d
 
 ## Domínio e publicação
 
-O repositório não contém domínio personalizado nem arquivo `CNAME`. Por isso, a URL inicial foi inferida do endereço GitHub Pages correspondente ao `origin`: `https://pedro-joaquim244.github.io/jaqueline-perollio/`. O valor pode ser substituído antes do build por `VITE_SITE_URL`, por exemplo no ambiente de publicação. Essa variável define canonical, Open Graph, sitemap, robots e o caminho-base dos arquivos.
+Os arquivos usam a raiz `/` em qualquer domínio. `VITE_SITE_URL` é opcional e aceita uma origem HTTP(S), sem caminho. Na Vercel, quando não definida, o build usa `VERCEL_PROJECT_PRODUCTION_URL` em produção ou `VERCEL_URL` na implantação. As variáveis de sistema devem estar disponíveis no build. Para um domínio oficial estável, configure `VITE_SITE_URL` no projeto da Vercel.
 
-Se o domínio oficial da profissional for diferente, configure `VITE_SITE_URL` com a URL HTTPS final antes de publicar. O endereço GitHub Pages não deve continuar como canonical se outro domínio for o endereço oficial.
+Sem URL pública, o build funciona e mantém os dados estruturados; canonical, URLs de compartilhamento e sitemap são omitidos para evitar endereços incorretos. O `robots.txt` continua permitindo rastreamento.
 
 Para atender com cidade, endereço, contatos, mapa e registro, preencha somente valores confirmados em `.env` ou no ambiente de build. `.env.example` documenta os nomes; `.env` está ignorado pelo Git. Confirme que o WhatsApp configurado pertence à profissional e está correto para agendamentos. Se precisar substituí-lo, `VITE_WHATSAPP` aceita DDI e DDD (55 + número brasileiro); um valor inválido mantém os controles desativados.
-
-Em um GitHub Pages de projeto, o arquivo gerado fica sob `/jaqueline-perollio/robots.txt`; regras `robots.txt` são aplicadas na raiz do host. Ao usar domínio personalizado próprio, publique o `robots.txt` na raiz desse domínio. Mesmo antes disso, o sitemap pode ser enviado diretamente no Search Console.
 
 ## Verificações executadas
 
@@ -66,9 +64,9 @@ Em um GitHub Pages de projeto, o arquivo gerado fica sob `/jaqueline-perollio/ro
 
 Depois de publicar no domínio definitivo:
 
-1. Adicione a propriedade de domínio (com validação DNS) ou uma propriedade de prefixo da URL. Para uma implantação no GitHub Pages com caminho `/jaqueline-perollio/`, use o prefixo completo do site.
+1. Adicione a propriedade de domínio (com validação DNS) ou uma propriedade de prefixo da URL.
 2. Valide a propriedade. Se escolher a opção de meta tag, passe o token em `VITE_GOOGLE_SITE_VERIFICATION`; o build adiciona a tag apenas se ainda não houver uma. Tags já presentes são preservadas.
-3. Abra **Sitemaps** e envie `https://SEU-DOMÍNIO/sitemap.xml` (inclua o caminho do repositório quando aplicável). Confirme que o estado aparece como processado e sem erros.
+3. Abra **Sitemaps** e envie `https://SEU-DOMÍNIO/sitemap.xml`. Confirme que o estado aparece como processado e sem erros.
 4. Use **Inspeção de URL** para verificar a página inicial publicada, canonical escolhido pelo Google e permissão de indexação. Solicite indexação depois de confirmar domínio e conteúdo.
 5. Consulte **Indexação > Páginas** para erros de rastreamento e exclusões. Corrija destinos quebrados, problemas de canonical e recursos bloqueados antes de repetir a solicitação.
 6. Em **Desempenho > Resultados da pesquisa**, acompanhe cliques, impressões, CTR, posição média, consultas e páginas. Filtre por país Brasil e dispositivo para identificar oportunidades locais quando a cidade estiver confirmada.

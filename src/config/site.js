@@ -1,6 +1,5 @@
 import imageManifest from './image-manifest.json';
 import { WHATSAPP_NUMBER } from './whatsapp';
-import { DEFAULT_SITE_URL, normalizeSiteUrl } from '../../seo.config.mjs';
 
 const env = import.meta.env;
 const DEFAULT_GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ_cZ3Ir9vSqUR0Oj40JAXzZs';
@@ -48,7 +47,6 @@ export const contact = {
   crp: env.VITE_CRP || '',
 };
 
-export const siteUrl = normalizeSiteUrl(env.VITE_SITE_URL || DEFAULT_SITE_URL);
 export const searchConsoleVerification = env.VITE_GOOGLE_SITE_VERIFICATION || '';
 export const seo = {
   title: 'Jaqueline Andreza Perollio | Psicóloga',
@@ -65,7 +63,7 @@ export const site = {
   ...contact,
 };
 
-// Base correta para funcionar tanto localmente quanto no GitHub Pages.
+// Asset paths start at the site root.
 const BASE_URL = import.meta.env.BASE_URL;
 
 // As fotografias usam variantes WebP responsivas versionadas em public/images/optimized.
