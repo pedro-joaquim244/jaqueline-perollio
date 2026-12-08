@@ -6,9 +6,9 @@ import SectionLabel from '../Shared/SectionLabel';
 import '../../styles/approach.css';
 
 const steps = [
-  { title: 'Escuta', text: 'Um espaço para falar livremente e compreender o que está acontecendo.', note: 'SUA HISTÓRIA TEM LUGAR AQUI.', image: images.listening },
-  { title: 'Compreensão', text: 'Identificamos padrões, sentimentos e questões importantes da sua história.', note: 'NOVOS OLHARES PARA O QUE VOCÊ SENTE.', image: images.understanding },
-  { title: 'Construção', text: 'Desenvolvemos novas formas de lidar com situações, relações e emoções.', note: 'POSSIBILIDADES QUE FAZEM SENTIDO PARA VOCÊ.', image: images.growth },
+  { title: 'Terapia Cognitivo-Comportamental', text: 'Uma abordagem que considera as relações entre pensamentos, emoções e comportamentos.', note: 'SUA HISTÓRIA TEM LUGAR AQUI.', image: images.listening },
+  { title: 'Análise do Comportamento', text: 'No atendimento infantil, a abordagem considera os comportamentos da criança e seu contexto.', note: 'NOVOS OLHARES PARA O QUE VOCÊ SENTE.', image: images.understanding },
+  { title: 'Neuropsicologia', text: 'Avaliações e intervenções individualizadas para compreender as necessidades de cada pessoa.', note: 'POSSIBILIDADES QUE FAZEM SENTIDO PARA VOCÊ.', image: images.growth },
 ];
 
 function animateApproach({ desktop, reduced }, root) {
@@ -54,7 +54,7 @@ export default function Approach() {
           <SectionLabel number="04">MEU OLHAR SOBRE A TERAPIA</SectionLabel>
           <h2 id="approach-title" className="display-title">Um processo<br />construído no<br /><em>seu ritmo.</em></h2>
           <div className="approach-images" aria-hidden="true">
-            {steps.map((step, index) => <Photo image={step.image} sizes="(max-width: 650px) 100vw, (max-width: 1600px) 45vw, 680px" key={step.title} className={`approach-image ${index === 0 ? 'is-active' : ''}`} alt="" />)}
+            {steps.map((step, index) => <Photo image={step.image} sizes="(max-width: 650px) 100vw, (max-width: 1600px) 45vw, 680px" key={step.title} className={`approach-image ${index === 0 ? 'is-active' : ''}`} />)}
             <span className="approach-image-label">{steps[0].note}</span>
           </div>
           <div className="approach-progress">

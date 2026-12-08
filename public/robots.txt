@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pedro-joaquim244.github.io/jaqueline-perollio/sitemap.xml

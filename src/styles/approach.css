@@ -75,6 +75,9 @@
   .approach-step { min-height: 0; padding-block: 32px; grid-template-columns: 40px minmax(0, 1fr); }
   .approach-step h3 { font-size: 2.25rem; }
 }
+@media (max-width: 359px) {
+  .approach-step h3 { overflow-wrap: anywhere; }
+}
 @media (prefers-reduced-motion: reduce) {
   .approach-sticky { position: static; }
   .approach-step { min-height: 0; }

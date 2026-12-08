@@ -1,4 +1,4 @@
-.cta-section { background: var(--paper-dark); position: relative; padding-block: var(--space-section); isolation: isolate; }
+.cta-section { --paper: #fff; --paper-dark: #fff; --ink: #302b2c; --muted: #62595a; --forest: #943b31; --color-sage-ink: #943b31; --color-primary-hover: #792e29; background: #fff; color: var(--ink); position: relative; padding-block: var(--space-section); isolation: isolate; }
 .cta-grid { display: grid; grid-template-columns: 57% 35%; justify-content: space-between; align-items: center; }
 .cta-section .section-label { margin-bottom: var(--space-lg); }
 .cta-section h2 { font-size: var(--fs-display); line-height: 1; letter-spacing: -.04em; }

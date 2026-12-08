@@ -2,81 +2,38 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
-    <meta name="theme-color" content="#F3F1EA" />
-
-    <script>
-      (() => {
-        try {
-          const stored = localStorage.getItem('psicologa_tema');
-          const theme = stored === 'light' || stored === 'dark'
-            ? stored
-            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.style.colorScheme = theme;
-          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0b0c' : '#f3f1ea';
-        } catch {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-    </script>
-
-    <meta
-      name="description"
-      content="Um espaço de escuta, acolhimento e autoconhecimento. Conheça o trabalho da psicóloga Helena Martins, com atendimento presencial em Ribeirão Preto e online."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FCF7F4" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://pedro-joaquim244.github.io/Psicologa/" />
+    <meta name="author" content="Jaqueline Andreza Perollio" />
+    <meta name="description" content="Psicóloga especialista em Neuropsicologia. Conheça Jaqueline Andreza Perollio e veja os atendimentos online e presenciais, avaliação e intervenção neuropsicológica." />
+    <link rel="canonical" href="https://pedro-joaquim244.github.io/jaqueline-perollio/" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Helena Martins | Psicologia & Escuta" />
-    <meta property="og:description" content="Psicoterapia presencial em Ribeirão Preto e online, com um espaço de escuta e acolhimento." />
-    <meta property="og:url" content="https://pedro-joaquim244.github.io/Psicologa/" />
-    <meta property="og:image" content="https://pedro-joaquim244.github.io/Psicologa/images/og-helena-martins.jpg" />
+    <meta property="og:site_name" content="Jaqueline Andreza Perollio | Psicologia e Neuropsicologia" />
+    <meta property="og:title" content="Jaqueline Andreza Perollio | Psicóloga" />
+    <meta property="og:description" content="Psicóloga especialista em Neuropsicologia. Conheça Jaqueline Andreza Perollio e veja os atendimentos online e presenciais, avaliação e intervenção neuropsicológica." />
+    <meta property="og:url" content="https://pedro-joaquim244.github.io/jaqueline-perollio/" />
+    <meta property="og:image" content="https://pedro-joaquim244.github.io/jaqueline-perollio/images/og-jaqueline-perollio.webp" />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sala acolhedora para atendimento psicológico" />
+    <meta property="og:image:alt" content="Retrato de Jaqueline Andreza Perollio e identificação de seus atendimentos em Psicologia e Neuropsicologia." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Helena Martins | Psicologia & Escuta" />
-    <meta name="twitter:description" content="Psicoterapia presencial em Ribeirão Preto e online, com um espaço de escuta e acolhimento." />
-    <meta name="twitter:image" content="https://pedro-joaquim244.github.io/Psicologa/images/og-helena-martins.jpg" />
-
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="%BASE_URL%favicon.svg"
-    />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <title>Helena Martins — Psicologia & Escuta</title>
+    <meta name="twitter:title" content="Jaqueline Andreza Perollio | Psicóloga" />
+    <meta name="twitter:description" content="Atendimento psicológico online e presencial, avaliação e intervenção neuropsicológica." />
+    <meta name="twitter:image" content="https://pedro-joaquim244.github.io/jaqueline-perollio/images/og-jaqueline-perollio.webp" />
+    <meta name="twitter:image:alt" content="Retrato de Jaqueline Andreza Perollio e identificação de seus atendimentos em Psicologia e Neuropsicologia." />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="%BASE_URL%images/optimized/jaqueline-rosto-960.webp" imagesrcset="%BASE_URL%images/optimized/jaqueline-rosto-480.webp 480w, %BASE_URL%images/optimized/jaqueline-rosto-960.webp 960w, %BASE_URL%images/optimized/jaqueline-rosto-1440.webp 1122w" imagesizes="(max-width: 1023px) 100vw, 50vw" fetchpriority="high" />
+    <title>Jaqueline Andreza Perollio | Psicóloga</title>
+    <script id="seo-jsonld" type="application/ld+json">{}</script>
   </head>
-
   <body>
     <div id="root"></div>
-
-    <script
-      type="module"
-      src="/src/Main.jsx"
-    ></script>
+    <script type="module" src="/src/Main.jsx"></script>
   </body>
 </html>

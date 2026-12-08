@@ -49,21 +49,21 @@ export default function Hero() {
   return (
     <section id="inicio" ref={ref} className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow"><FloralMark /> PSICOLOGIA · ACOLHIMENTO · AUTOCONHECIMENTO</p>
-        <h1 id="hero-title">Um espaço para<br />se escutar com<br /><em>mais calma.</em></h1>
-        <p className="hero-description">A psicoterapia pode ser um espaço de pausa, compreensão e construção de novas possibilidades para sua vida.</p>
+        <p className="eyebrow hero-eyebrow"><FloralMark /> PSICÓLOGA · ESPECIALISTA EM NEUROPSICOLOGIA</p>
+        <h1 id="hero-title">Cuidado psicológico especializado, respeitando a <em>singularidade de cada pessoa.</em></h1>
+        <p className="hero-description">Atendimento psicológico e neuropsicológico com uma abordagem individualizada, acolhedora e fundamentada na ciência, respeitando as necessidades de cada paciente. Cada percurso considera sua história, seus objetivos e seu momento de vida, com um plano de cuidado construído em conjunto.</p>
         <div className="hero-actions"><ArrowLink className="button button-dark">Conheça os atendimentos</ArrowLink><a className="text-link" href="#sobre">Conheça meu trabalho <i className="bi bi-arrow-down" aria-hidden="true" /></a></div>
-        <ul className="hero-trust-list" aria-label="Informações do atendimento"><li><i className="bi bi-camera-video" aria-hidden="true" /> Online e presencial</li><li><i className="bi bi-geo-alt" aria-hidden="true" /> {site.location}</li></ul>
+        <ul className="hero-trust-list" aria-label="Informações do atendimento"><li><i className="bi bi-camera-video" aria-hidden="true" /> Online e presencial</li><li><i className="bi bi-stars" aria-hidden="true" /> 5 anos com o público neurodivergente</li></ul>
       </div>
       <figure className="hero-photo">
-        <Photo image={images.hero} loading="eager" fetchPriority="high" sizes="100vw" />
+        <Photo image={images.hero} loading="eager" fetchPriority="high" sizes="(max-width: 1023px) 100vw, 50vw" />
         <div className="hero-photo-shade" />
       </figure>
       <CircularBadge className="hero-badge" />
       <span className="photo-note">Um lugar de pausa. Um encontro com você.</span>
       <span className="hero-side-note" aria-hidden="true">PRESENÇA. ESCUTA. CUIDADO.</span>
       <div className="hero-photo-message" aria-hidden="true"><span className="eyebrow">SEU TEMPO. SEU ESPAÇO.</span><p>Você pode<br /><em>simplesmente ser.</em></p></div>
-      <div className="hero-meta"><span>{site.crp} <span className="meta-divider">/</span></span><a href="#processo">DESACELERE. CONTINUE A DESCOBRIR. <span className="scroll-circle"><i className="bi bi-arrow-down" aria-hidden="true" /></span></a><span className="hero-index">01 — 12</span></div>
+      <div className="hero-meta"><span>{site.profession} <span className="meta-divider">/</span></span><a href="#processo">DESACELERE. CONTINUE A DESCOBRIR. <span className="scroll-circle"><i className="bi bi-arrow-down" aria-hidden="true" /></span></a><span className="hero-index">01 — 12</span></div>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 
 import Navbar from '../components/Navbar/Navbar';
 import Hero from '../components/Hero/Hero';
@@ -9,6 +9,7 @@ import Services from '../components/Services/Services';
 import Immersive from '../components/Immersive/Immersive';
 import Audience from '../components/Audience/Audience';
 import FAQ from '../components/FAQ/FAQ';
+import Reviews from '../components/Reviews/Reviews';
 import CTA from '../components/CTA/CTA';
 import Footer from '../components/Footer/Footer';
 import MobileContact from '../components/MobileContact/MobileContact';
@@ -70,9 +71,10 @@ export default function Home() {
       <main id="conteudo" tabIndex={-1}>
         <Hero /><Process /><EditorialMarquee /><About /><Credentials />
         <Approach /><Journey /><Services /><Immersive />
-        <Audience /><FAQ /><CTA />
+        <Audience /><Reviews /><FAQ /><CTA />
       </main>
       <Footer /><MobileContact />
     </div>
   );
 }
+

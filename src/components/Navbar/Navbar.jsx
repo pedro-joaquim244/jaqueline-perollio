@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '../../config/site';
+import logo from '../../assets/logo-site.webp';
 import SectionLink from '../Shared/SectionLink';
 import WhatsAppLink from '../Shared/WhatsAppLink';
 
 
 
-import ThemeToggle from '../Shared/ThemeToggle';
 import '../../styles/navbar.css';
 
 const links = [['Início', 'inicio'], ['Sobre', 'sobre'], ['Abordagem', 'abordagem'], ['Atendimento', 'atendimento'], ['FAQ', 'faq']];
@@ -67,11 +67,9 @@ export default function Navbar() {
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
       <div className="page-container header-inner">
         <SectionLink section="inicio" className="brand" aria-label={`${site.name}, início`} onClick={() => setOpen(false)}>
-          <span className="brand-monogram" aria-hidden="true">h<span>m</span></span>
-          <span className="brand-copy"><span>{site.name}</span><small>PSICOLOGIA & ESCUTA</small></span>
+          <img className="brand-logo" src={logo} alt="" width="725" height="375" />
         </SectionLink>
         <div className="header-controls">
-          <ThemeToggle />
           <button ref={toggleRef} className="menu-toggle" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(!open)}>
             <span /> <span />
           </button>

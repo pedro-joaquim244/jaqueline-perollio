@@ -2,11 +2,8 @@
 .site-header.is-scrolled, .site-header.menu-open { background: var(--color-header); backdrop-filter: blur(16px); border-color: var(--line); }
 .header-inner { min-height: 103px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); border-bottom: var(--border-rule); }
 .is-scrolled .header-inner { border-bottom-color: transparent; }
-.brand { display: flex; align-items: center; gap: var(--space-sm); flex-shrink: 0; order: 1; }
-.brand-monogram { font-family: var(--serif); font-size: 3rem; line-height: 1; letter-spacing: -7px; width: 52px; padding-bottom: 8px; color: var(--forest); }
-.brand-monogram span { font-style: italic; font-size: 2.4rem; }
-.brand-copy > span { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; line-height: 1.2; }
-.brand-copy small { display: block; font-size: .5rem; letter-spacing: .22em; margin-top: 7px; }
+.brand { display: flex; align-items: center; flex-shrink: 0; order: 1; padding-block: 12px; }
+.brand-logo { display: block; width: clamp(135px, 11vw, 150px); height: auto; aspect-ratio: 1450 / 750; object-fit: contain; filter: var(--logo-filter, none); }
 .main-navigation { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); margin-left: auto; order: 2; }
 .header-controls { display: flex; align-items: center; gap: 8px; order: 3; }
 .main-navigation > a { font-size: var(--fs-small); position: relative; }
@@ -38,7 +35,7 @@
 .skip-link:focus { clip-path: none; color: var(--paper); }
 @media (max-width: 1199px) {
   .header-inner { min-height: 85px; }
-  .brand-copy > span { font-size: 1.3rem; }
+  .brand-logo { width: 132px; }
   .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 44px; height: 44px; background: none; border: 0; padding: 10px; }
   .menu-toggle span { width: 24px; height: 1px; background: var(--forest); transition: transform var(--duration-hover); }
   .menu-open .menu-toggle span:first-child { transform: translateY(4px) rotate(45deg); }
@@ -57,14 +54,8 @@
 @media (max-width: 420px) {
   .header-inner { gap: 8px; }
   .header-controls { gap: 4px; }
-  .header-controls .theme-toggle { width: 40px; height: 40px; flex-basis: 40px; }
-  .brand-monogram { width: 44px; font-size: 2.7rem; }
-  .brand-monogram span { font-size: 2.15rem; }
-  .brand-copy > span { font-size: 1.08rem; }
-  .brand-copy small { display: none; }
+  .brand-logo { width: 125px; }
 }
 @media (max-width: 359px) {
-  .brand { gap: 8px; }
-  .brand-copy > span { font-size: 1.15rem; }
-  .brand-copy small { letter-spacing: .15em; }
+  .brand-logo { width: 118px; }
 }

@@ -6,7 +6,7 @@ import SectionLabel from '../Shared/SectionLabel';
 import '../../styles/services.css';
 
 const services = [
-  { title: 'presencial', icon: 'bi-door-open', text: 'Sessões realizadas em um ambiente reservado, confortável e acolhedor.', location: site.location, locationIcon: 'bi-geo-alt', image: images.inPerson, caption: 'Um lugar para chegar com calma.' },
+  { title: 'presencial', icon: 'bi-door-open', text: 'Sessões realizadas em um ambiente reservado, confortável e acolhedor.', location: site.location || 'Atendimento presencial', locationIcon: 'bi-geo-alt', image: images.inPerson, caption: 'Um lugar para chegar com calma.' },
   { title: 'online', icon: 'bi-laptop', text: 'Atendimento por videochamada, permitindo que o processo terapêutico aconteça de onde você estiver.', location: 'Cuidado que atravessa distâncias', locationIcon: 'bi-globe2', image: images.online, caption: 'Presença, mesmo à distância.' },
 ];
 
@@ -32,7 +32,7 @@ export default function Services() {
         ))}
       </div>
       <div className="services-booking-cta" data-reveal>
-        <div><span className="eyebrow">PRÓXIMO PASSO</span><p>Escolha um horário disponível e confirme a modalidade que faz sentido para você.</p></div>
+        <div><span className="eyebrow">PRÓXIMO PASSO</span><p>Conheça as possibilidades de atendimento e a modalidade que faz sentido para você.</p></div>
         <ArrowLink href="#contato" className="button button-dark">Saiba mais</ArrowLink>
       </div>
     </section>

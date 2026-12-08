@@ -5,10 +5,10 @@ import '../../styles/faq.css';
 
 const questions = [
   ['Como funciona a primeira sessão?', 'É um primeiro encontro para nos conhecermos. Você pode compartilhar o que motivou sua busca, falar sobre suas expectativas e tirar dúvidas sobre o processo. Não é preciso preparar um roteiro: a conversa acontece no seu ritmo.'],
-  ['Quanto tempo dura uma sessão?', 'Em geral, as sessões têm duração aproximada de 50 minutos. Os detalhes de duração e formato são combinados no contato inicial, de acordo com o atendimento.'],
+  ['Quanto tempo dura uma sessão?', 'A duração e o formato são conversados no contato inicial, de acordo com as necessidades do atendimento.'],
   ['O atendimento pode ser online?', 'Sim. O atendimento online acontece por videochamada, em horário previamente combinado. Você precisará de uma conexão estável e de um espaço reservado, onde se sinta à vontade para conversar.'],
-  ['Com qual frequência acontecem as sessões?', 'Os encontros costumam ser semanais, mas a frequência é conversada e definida em conjunto, considerando suas necessidades e as particularidades do processo.'],
-  ['Como faço para agendar?', 'Você pode escolher uma data e um horário disponíveis na agenda do site. Se preferir conversar antes de reservar, há uma opção de WhatsApp ao final da página.'],
+  ['Com qual frequência acontecem as sessões?', 'A frequência é conversada e definida considerando suas necessidades e as particularidades do processo.'],
+  ['Como faço para agendar?', 'Os detalhes de agendamento poderão ser combinados diretamente com a profissional quando os canais de contato estiverem disponíveis.'],
 ];
 
 export default function FAQ() {

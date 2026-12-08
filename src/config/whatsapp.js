@@ -1,7 +1,6 @@
-// Número profissional em formato internacional: DDI + DDD + número.
-export const WHATSAPP_NUMBER = '5516994475790';
-
-export const WHATSAPP_MESSAGE = 'Olá, Dra. Helena! Tudo bem? Conheci seu site e gostaria de saber mais sobre os atendimentos e como funciona a primeira consulta.';
+const DEFAULT_WHATSAPP_NUMBER = '5514988174971';
+export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP || DEFAULT_WHATSAPP_NUMBER;
+export const WHATSAPP_MESSAGE = 'Olá, encontrei seu site e gostaria de saber mais sobre os atendimentos.';
 
 export function getWhatsAppUrl() {
   const number = WHATSAPP_NUMBER.replace(/\D/g, '');

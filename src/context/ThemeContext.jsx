@@ -10,7 +10,7 @@ function applyTheme(theme) {
   root.style.colorScheme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     'content',
-    theme === 'dark' ? '#0b0b0c' : '#f3f1ea',
+    theme === 'dark' ? '#18191b' : '#fcf7f4',
   );
 }
 
