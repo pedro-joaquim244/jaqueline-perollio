@@ -6,9 +6,8 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 import "./styles/global.css";
 import App from "./App.jsx";
-import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 const root = document.getElementById("root");
-const app = <StrictMode><ThemeProvider><App /></ThemeProvider></StrictMode>;
+const app = <StrictMode><App /></StrictMode>;
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
