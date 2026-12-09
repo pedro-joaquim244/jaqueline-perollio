@@ -23,7 +23,7 @@
 - **Serviços citados:** acompanhamento psicológico, avaliação e intervenção neuropsicológica.
 - **Modalidades citadas:** online e presencial.
 - **Públicos e áreas citados:** atendimento infantil, público neurodivergente, TEA, Deficiência Intelectual, Educação Especial, Terapia Cognitivo-Comportamental e Análise do Comportamento.
-- **WhatsApp:** há um número configurado em `src/config/whatsapp.js`; a variável `VITE_WHATSAPP` permite substituí-lo no build. O formato brasileiro é validado antes de criar o link `wa.me`.
+- **WhatsApp:** o número é configurado exclusivamente em `src/config/whatsapp.js` e também usado nos dados estruturados. O formato brasileiro é validado antes de criar o link `wa.me`.
 - **Cidade, estado, endereço profissional, CRP e horários:** não encontrados preenchidos no projeto. Há um link direto de avaliação com Place ID; o site usa esse mesmo ID para formar um link do perfil no Google Maps e oferecê-lo no rodapé. `VITE_GOOGLE_REVIEW_URL` e `VITE_MAPS_URL` podem ser substituídos no deploy. A cidade e os dados do perfil ainda precisam ser conferidos com a profissional.
 
 Esses itens refletem o conteúdo existente e precisam ser confirmados pela profissional antes da publicação. A cidade e o estado não foram incluídos em títulos ou textos locais porque não constam nos dados disponíveis. O site não cria páginas repetidas por município.
@@ -49,7 +49,7 @@ Os arquivos usam a raiz `/` em qualquer domínio. `VITE_SITE_URL` é opcional e 
 
 Sem URL pública, o build funciona e mantém os dados estruturados; canonical, URLs de compartilhamento e sitemap são omitidos para evitar endereços incorretos. O `robots.txt` continua permitindo rastreamento.
 
-Para atender com cidade, endereço, contatos, mapa e registro, preencha somente valores confirmados em `.env` ou no ambiente de build. `.env.example` documenta os nomes; `.env` está ignorado pelo Git. Confirme que o WhatsApp configurado pertence à profissional e está correto para agendamentos. Se precisar substituí-lo, `VITE_WHATSAPP` aceita DDI e DDD (55 + número brasileiro); um valor inválido mantém os controles desativados.
+Para atender com cidade, endereço, contatos, mapa e registro, preencha somente valores confirmados em `.env` ou no ambiente de build. `.env.example` documenta os nomes; `.env` está ignorado pelo Git. Confirme que o WhatsApp configurado pertence à profissional e está correto para agendamentos. Para alterá-lo, edite `WHATSAPP_NUMBER` em `src/config/whatsapp.js`, com DDI e DDD (55 + número brasileiro); um valor inválido mantém os controles desativados.
 
 ## Verificações executadas
 

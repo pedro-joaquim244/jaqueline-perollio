@@ -5,19 +5,8 @@ const env = import.meta.env;
 const DEFAULT_GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ_cZ3Ir9vSqUR0Oj40JAXzZs';
 const googleReviewUrl = env.VITE_GOOGLE_REVIEW_URL || DEFAULT_GOOGLE_REVIEW_URL;
 
-function getGooglePlaceId(value) {
-  try {
-    const url = new URL(value);
-    return url.searchParams.get('placeid') || url.searchParams.get('query_place_id') || '';
-  } catch {
-    return '';
-  }
-}
-
-const googlePlaceId = getGooglePlaceId(googleReviewUrl);
-const googleMapsUrl = env.VITE_MAPS_URL || (googlePlaceId
-  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Jaqueline Andreza Perollio')}&query_place_id=${encodeURIComponent(googlePlaceId)}`
-  : '');
+const defaultLocation = 'R. Bernardo Constantino - Residencial Terra Nova, Pederneiras - SP, 17282-234';
+const googleMapsUrl = env.VITE_MAPS_URL || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(defaultLocation)}`;
 
 function readOpeningHours(value) {
   if (!value) return [];
@@ -32,14 +21,14 @@ function readOpeningHours(value) {
 // Localização e dados profissionais opcionais só são preenchidos quando confirmados.
 export const contact = {
   whatsapp: WHATSAPP_NUMBER,
-  telephone: env.VITE_TELEPHONE || `+${WHATSAPP_NUMBER}`,
+  telephone: `+${WHATSAPP_NUMBER}`,
   email: env.VITE_EMAIL || '',
-  instagramUrl: env.VITE_INSTAGRAM_URL || '',
-  location: env.VITE_LOCATION || '',
-  city: env.VITE_CITY || '',
-  state: env.VITE_STATE || '',
-  streetAddress: env.VITE_STREET_ADDRESS || '',
-  postalCode: env.VITE_POSTAL_CODE || '',
+  instagramUrl: env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/jaqueperollio.neuropsi/',
+  location: env.VITE_LOCATION || defaultLocation,
+  city: env.VITE_CITY || 'Pederneiras',
+  state: env.VITE_STATE || 'SP',
+  streetAddress: env.VITE_STREET_ADDRESS || 'R. Bernardo Constantino - Residencial Terra Nova',
+  postalCode: env.VITE_POSTAL_CODE || '17282-234',
   mapsUrl: googleMapsUrl,
   latitude: env.VITE_LATITUDE || '',
   longitude: env.VITE_LONGITUDE || '',
@@ -95,5 +84,4 @@ export const images = {
   closing: photo('recomeco', 'Porta aberta para um jardim tranquilo iluminado pelo sol'),
 };
 
-// O mesmo Place ID também forma o link do Perfil no Google Maps, sem chamada de API.
 export { googleMapsUrl, googleReviewUrl };

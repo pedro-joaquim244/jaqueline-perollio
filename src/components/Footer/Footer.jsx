@@ -30,8 +30,8 @@ export default function Footer() {
           <div className="footer-links">
             <p className="footer-heading">VAMOS CONVERSAR</p>
             <WhatsAppLink><i className="bi bi-whatsapp" aria-hidden="true" /> WhatsApp</WhatsAppLink>
-            {site.instagramUrl && <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>}
-            {site.mapsUrl && <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer"><i className="bi bi-geo-alt" aria-hidden="true" /> Perfil no Google Maps</a>}
+            {site.instagramUrl && <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><i className="bi bi-instagram" aria-hidden="true" /> Instagram</a>}
+            {site.mapsUrl && <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer"><i className="bi bi-geo-alt" aria-hidden="true" /> Ver no Google Maps</a>}
             {site.email && <a href={`mailto:${site.email}`}>E-mail <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>}
           </div>
         </div>

@@ -1,31 +1,32 @@
-﻿import { useState } from 'react';
-import { images, site } from '../../config/site';
+import { site } from '../../config/site';
 import ArrowLink from '../Shared/ArrowLink';
-import Photo from '../Shared/Photo';
 import SectionLabel from '../Shared/SectionLabel';
 import '../../styles/services.css';
 
 const services = [
-  { title: 'presencial', icon: 'bi-door-open', text: 'Sessões realizadas em um ambiente reservado, confortável e acolhedor.', location: site.location || 'Atendimento presencial', locationIcon: 'bi-geo-alt', image: images.inPerson, caption: 'Um lugar para chegar com calma.' },
-  { title: 'online', icon: 'bi-laptop', text: 'Atendimento por videochamada, permitindo que o processo terapêutico aconteça de onde você estiver.', location: 'Cuidado que atravessa distâncias', locationIcon: 'bi-globe2', image: images.online, caption: 'Presença, mesmo à distância.' },
+  { title: 'presencial', icon: 'bi-door-open', text: 'Sessões realizadas em um ambiente reservado, confortável e acolhedor.', location: site.location || 'Atendimento presencial', locationIcon: 'bi-geo-alt', caption: 'Um lugar para chegar com calma.' },
+  { title: 'online', icon: 'bi-camera-video', text: 'Atendimento por videochamada, permitindo que o processo terapêutico aconteça de onde você estiver.', location: 'Cuidado que atravessa distâncias', locationIcon: 'bi-globe2', caption: 'Presença, mesmo à distância.' },
 ];
 
 export default function Services() {
-  const [active, setActive] = useState(0);
   return (
     <section id="atendimento" className="services-section section-space page-container" aria-labelledby="services-title">
       <div className="section-intro row g-0"><SectionLabel number="05" className="col-lg-4" data-reveal>ATENDIMENTO</SectionLabel><h2 id="services-title" className="display-title col-lg-8" data-reveal>Um espaço que pode<br />acompanhar você<br /><em>onde estiver.</em></h2></div>
-      <div className="services-editorial service-list">
+      <div className="services-editorial">
         {services.map((service, index) => (
-          <article className={`service-row ${active === index ? 'is-active' : ''}`} key={service.title} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)}>
-            <figure className="services-preview">
-              <Photo image={service.image} className={active === index ? 'is-active' : ''} sizes="(max-width: 650px) 100vw, (max-width: 1600px) 45vw, 650px" />
-              <figcaption>{service.caption}</figcaption>
-            </figure>
+          <article className={`service-card service-card-${service.title}`} key={service.title} data-reveal>
+            <div className="service-card-top">
+              <span className="service-number" aria-hidden="true">0{index + 1} <span>/</span> 02</span>
+              <span className="service-icon" aria-hidden="true"><i className={`bi ${service.icon}`} /></span>
+            </div>
             <div className="service-content">
-              <span className="service-number" aria-hidden="true">0{index + 1}</span>
-              <div className="service-title"><h3>Psicoterapia<br /><em>{service.title}</em></h3><i className={`bi ${service.icon}`} aria-hidden="true" /></div>
-              <div className="service-description"><p>{service.text}</p><span className="service-location"><i className={`bi ${service.locationIcon}`} aria-hidden="true" /> {service.location}</span></div>
+              <span className="service-overline eyebrow">PSICOTERAPIA</span>
+              <h3>Psicoterapia <em>{service.title}</em></h3>
+              <p className="service-description">{service.text}</p>
+              <p className="service-location"><i className={`bi ${service.locationIcon}`} aria-hidden="true" /> <span>{service.location}</span></p>
+            </div>
+            <div className="service-card-bottom">
+              <span className="service-caption">{service.caption}</span>
               <ArrowLink href="#contato" className="service-link" aria-label={`Saiba mais para psicoterapia ${service.title}`}>Saiba mais</ArrowLink>
             </div>
           </article>

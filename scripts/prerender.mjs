@@ -177,22 +177,34 @@ const vite = await createServer({
 
 let renderedApp;
 let siteData;
+let whatsappConfig;
 try {
-  const [{ default: App }, config] = await Promise.all([
+  const [{ default: App }, config, whatsapp] = await Promise.all([
     vite.ssrLoadModule('/src/App.jsx'),
     vite.ssrLoadModule('/src/config/site.js'),
+    vite.ssrLoadModule('/src/config/whatsapp.js'),
   ]);
   renderedApp = renderToString(React.createElement(App));
   siteData = config;
+  whatsappConfig = whatsapp;
 } finally {
   await vite.close();
 }
 
 const basePath = '/';
 const description = siteData.seo.description;
-const whatsappDigits = siteData.contact.whatsapp.replace(/\D/g, '');
-if (/^55\d{10,11}$/.test(whatsappDigits) && !renderedApp.includes(`https://wa.me/${whatsappDigits}?text=`)) {
-  throw new Error('The configured WhatsApp number did not produce a working booking link');
+const whatsappUrl = whatsappConfig.getWhatsAppUrl();
+const whatsappLinks = [...renderedApp.matchAll(/<a\b[^>]*\bclass="[^"]*\bwhatsapp-link\b[^"]*"[^>]*>/g)];
+if (!whatsappUrl || whatsappLinks.length === 0) {
+  throw new Error('The configured WhatsApp number did not produce any booking links');
+}
+for (const [tag] of whatsappLinks) {
+  if (!tag.includes(`href="${escapeHtml(whatsappUrl)}"`) || !tag.includes('target="_blank"') || !tag.includes('rel="noopener noreferrer"')) {
+    throw new Error('A WhatsApp link does not use the configured destination or safe link attributes');
+  }
+}
+if (siteData.contact.telephone !== `+${whatsappConfig.WHATSAPP_NUMBER}` || siteData.contact.whatsapp !== whatsappConfig.WHATSAPP_NUMBER) {
+  throw new Error('The structured contact number does not match the WhatsApp configuration');
 }
 if (siteData.googleReviewUrl && !renderedApp.includes(siteData.googleReviewUrl)) {
   throw new Error('The configured Google review link is not present in the rendered page');

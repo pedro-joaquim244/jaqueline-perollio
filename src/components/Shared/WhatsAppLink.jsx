@@ -5,5 +5,5 @@ export default function WhatsAppLink({ children, className = '', ...props }) {
   if (!href) {
     return <span className={`${className} whatsapp-link is-disabled`} aria-disabled="true" title="Contato de WhatsApp indisponível no momento." {...props}>{children}</span>;
   }
-  return <a className={`${className} whatsapp-link`} href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+  return <a {...props} className={`${className} whatsapp-link`} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
