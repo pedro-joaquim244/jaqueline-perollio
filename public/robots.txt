@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://www.psijaquelineperollio.com.br/sitemap.xml

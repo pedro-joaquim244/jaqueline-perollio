@@ -14,7 +14,7 @@
 - Os arquivos fotográficos originais, sem referências internas e com vários megabytes, continuam no repositório como fontes, mas são removidos da saída estática. A publicação atual fica em torno de 8 MB, incluindo variantes WebP.
 - Fontes mantêm `display=swap`; animações respeitam `prefers-reduced-motion`; os tamanhos intrínsecos das imagens reduzem deslocamentos de layout.
 - Dependências de Playwright e `gh-pages` sem uso no projeto foram removidas. `sharp` permanece como dependência de build para a imagem social.
-- Domínio, contato e presença local podem ser configurados pelas variáveis listadas em `.env.example`. O Place ID de avaliação já presente no projeto também gera um link de perfil no Maps sem requisição de API. Nenhuma cidade, localização, CRP ou avaliação foi inferida de imagens.
+- Contato e presença local podem ser configurados pelas variáveis listadas em `.env.example`. O domínio oficial é definido em `seo.config.mjs`.
 
 ## Informações encontradas no projeto
 
@@ -45,9 +45,7 @@ Quando cidade e estado forem confirmados e estiverem consistentes com o Perfil d
 
 ## Domínio e publicação
 
-Os arquivos usam a raiz `/` em qualquer domínio. `VITE_SITE_URL` é opcional e aceita uma origem HTTP(S), sem caminho. Na Vercel, quando não definida, o build usa `VERCEL_PROJECT_PRODUCTION_URL` em produção ou `VERCEL_URL` na implantação. As variáveis de sistema devem estar disponíveis no build. Para um domínio oficial estável, configure `VITE_SITE_URL` no projeto da Vercel.
-
-Sem URL pública, o build funciona e mantém os dados estruturados; canonical, URLs de compartilhamento e sitemap são omitidos para evitar endereços incorretos. O `robots.txt` continua permitindo rastreamento.
+Os arquivos usam a raiz `/` em qualquer domínio. O domínio oficial `https://www.psijaquelineperollio.com.br/` é definido em `seo.config.mjs` e usado no canonical, nos metadados de compartilhamento, nos dados estruturados e no sitemap, inclusive quando variáveis da Vercel estão presentes. O build gera `sitemap.xml` e `robots.txt` na raiz de `dist`. Não há regras de redirecionamento ou reescrita da Vercel versionadas neste repositório.
 
 Para atender com cidade, endereço, contatos, mapa e registro, preencha somente valores confirmados em `.env` ou no ambiente de build. `.env.example` documenta os nomes; `.env` está ignorado pelo Git. Confirme que o WhatsApp configurado pertence à profissional e está correto para agendamentos. Para alterá-lo, edite `WHATSAPP_NUMBER` em `src/config/whatsapp.js`, com DDI e DDD (55 + número brasileiro); um valor inválido mantém os controles desativados.
 
@@ -66,7 +64,7 @@ Depois de publicar no domínio definitivo:
 
 1. Adicione a propriedade de domínio (com validação DNS) ou uma propriedade de prefixo da URL.
 2. Valide a propriedade. Se escolher a opção de meta tag, passe o token em `VITE_GOOGLE_SITE_VERIFICATION`; o build adiciona a tag apenas se ainda não houver uma. Tags já presentes são preservadas.
-3. Abra **Sitemaps** e envie `https://SEU-DOMÍNIO/sitemap.xml`. Confirme que o estado aparece como processado e sem erros.
+3. Abra **Sitemaps** e envie `https://www.psijaquelineperollio.com.br/sitemap.xml`. Confirme que o estado aparece como processado e sem erros.
 4. Use **Inspeção de URL** para verificar a página inicial publicada, canonical escolhido pelo Google e permissão de indexação. Solicite indexação depois de confirmar domínio e conteúdo.
 5. Consulte **Indexação > Páginas** para erros de rastreamento e exclusões. Corrija destinos quebrados, problemas de canonical e recursos bloqueados antes de repetir a solicitação.
 6. Em **Desempenho > Resultados da pesquisa**, acompanhe cliques, impressões, CTR, posição média, consultas e páginas. Filtre por país Brasil e dispositivo para identificar oportunidades locais quando a cidade estiver confirmada.

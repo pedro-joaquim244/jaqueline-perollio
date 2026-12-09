@@ -3,12 +3,12 @@ import { resolve } from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import sharp from 'sharp';
-import { createServer, loadEnv } from 'vite';
+import { createServer } from 'vite';
 import { resolveSiteUrl } from '../seo.config.mjs';
 
 const root = process.cwd();
 const dist = resolve(root, 'dist');
-const canonical = resolveSiteUrl({ ...loadEnv('production', root, 'VITE_'), ...process.env });
+const canonical = resolveSiteUrl();
 
 function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
