@@ -19,7 +19,7 @@ export default function Footer() {
             <p className="footer-description">Um espaço de escuta, presença e cuidado.</p>
             <div className="footer-professional">
               <span>{site.profession}</span>
-              {site.crp && <span>{site.crp}</span>}
+              {site.crp && <span>CRP {site.crp}</span>}
               {site.email && <a className="professional-link" href={`mailto:${site.email}`}>E-mail <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>}
             </div>
           </div>

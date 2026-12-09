@@ -50,6 +50,7 @@ export default function Hero() {
     <section id="inicio" ref={ref} className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow hero-eyebrow"><FloralMark /> PSICÓLOGA · ESPECIALISTA EM NEUROPSICOLOGIA</p>
+        <p className="hero-crp">CRP {site.crp}</p>
         <h1 id="hero-title">Cuidado psicológico especializado, respeitando a <em>singularidade de cada pessoa.</em></h1>
         <p className="hero-description">Atendimento psicológico e neuropsicológico com uma abordagem individualizada, acolhedora e fundamentada na ciência, respeitando as necessidades de cada paciente. Cada percurso considera sua história, seus objetivos e seu momento de vida, com um plano de cuidado construído em conjunto.</p>
         <div className="hero-actions"><ArrowLink className="button button-dark">Conheça os atendimentos</ArrowLink><a className="text-link" href="#sobre">Conheça meu trabalho <i className="bi bi-arrow-down" aria-hidden="true" /></a></div>

@@ -33,7 +33,7 @@ export const contact = {
   latitude: env.VITE_LATITUDE || '',
   longitude: env.VITE_LONGITUDE || '',
   openingHours: readOpeningHours(env.VITE_OPENING_HOURS),
-  crp: env.VITE_CRP || '',
+  crp: env.VITE_CRP || '06/183812',
 };
 
 export const searchConsoleVerification = env.VITE_GOOGLE_SITE_VERIFICATION || '';
