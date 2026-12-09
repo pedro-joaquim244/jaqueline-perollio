@@ -8,7 +8,7 @@ import WhatsAppLink from '../Shared/WhatsAppLink';
 
 import '../../styles/navbar.css';
 
-const links = [['Início', 'inicio'], ['Sobre', 'sobre'], ['Abordagem', 'abordagem'], ['Atendimento', 'atendimento'], ['FAQ', 'faq']];
+const links = [['Início', 'inicio'], ['Sobre', 'sobre'], ['Abordagem', 'abordagem'], ['Atendimento', 'atendimento'], ['Avaliações', 'avaliacoes'], ['FAQ', 'faq']];
 
 export default function Navbar() {
 

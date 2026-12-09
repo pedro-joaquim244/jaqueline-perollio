@@ -36,7 +36,7 @@ export default function Reviews() {
   const displayed = [...reviews, ...reviews.slice(0, visible - 1)];
   const position = index;
   return (
-    <section className="reviews-section section-space" aria-labelledby="reviews-title">
+    <section id="avaliacoes" className="reviews-section section-space" aria-labelledby="reviews-title">
       <div className="page-container">
         <div className="reviews-heading" data-reveal>
           <p className="eyebrow">AVALIAÇÕES NO GOOGLE</p>
